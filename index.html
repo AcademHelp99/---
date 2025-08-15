@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академические услуги для студентов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        secondary: '#4F46E5',
+                        accent: '#06B6D4',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'ui-sans-serif', 'system-ui']
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-graduation-cap text-2xl text-primary"></i>
+                    <span class="text-xl font-bold">АкадемПомощь</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#services" class="hover:text-primary transition-colors">Услуги</a>
+                    <a href="#pricing" class="hover:text-primary transition-colors">Цены</a>
+                    <a href="#advantages" class="hover:text-primary transition-colors">Преимущества</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Контакт</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#services" class="hover:text-primary transition-colors">Услуги</a>
+                    <a href="#pricing" class="hover:text-primary transition-colors">Цены</a>
+                    <a href="#advantages" class="hover:text-primary transition-colors">Преимущества</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Контакт</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Нужна помощь с учебными заданиями?
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Качественное выполнение академических работ любой сложности. 
+                        Работаем без предоплаты!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-center">
+                            <i class="fab fa-telegram-plane mr-2"></i>
+                            Связаться в Telegram
+                        </a>
+                        <a href="#services" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors text-center">
+                            Посмотреть услуги
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="floating-animation">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                            <i class="fas fa-book-open text-8xl text-white opacity-80"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Наши услуги</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">Полный спектр академических услуг для студентов</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-file-alt text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Доклады и рефераты</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Качественные доклады и рефераты по любым темам и дисциплинам</p>
+                </div>
+
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-microscope text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Научные статьи</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Исследовательские работы и научные статьи высокого качества</p>
+                </div>
+
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-presentation text-success text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Презентации</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Профессиональные презентации с современным дизайном</p>
+                </div>
+
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-warning/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-graduation-cap text-warning text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Курсовые работы</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Курсовые проекты любой сложности с соблюдением всех требований</p>
+                </div>
+
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-danger/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-danger text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Отчеты и задачи</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Отчеты, решение задач и практические работы</p>
+                </div>
+
+                <div class="service-card bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Дизайн и Excel</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Работа с Excel, Photoshop, создание логотипов и редактирование</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Цена</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">Доступные цены для всех студентов</p>
+            </div>
+            
+            <div class="max-w-lg mx-auto">
+                <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-white text-center">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Любой проект</h3>
+                        <div class="text-5xl font-bold mb-2">500₽</div>
+                        <p class="opacity-90">Фиксированная цена</p>
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Любая сложность</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Без предоплаты</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>Гарантия качества</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-block">
+                        Заказать сейчас
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Почему выбирают нас?</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">Наши преимущества говорят сами за себя</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-success text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Без предоплаты</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Платите только за результат, который вас устроит</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Гарантия качества</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Соответствие всем требованиям и стандартам</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Сжатые сроки</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Выполняем даже срочные заказы качественно</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-warning/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-cog text-warning text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Индивидуальный подход</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Учитываем сложность и специфику каждой работы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Связаться с нами</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">Оставьте заявку и получите работу без стресса!</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-4">
+                            <i class="fab fa-telegram-plane text-primary text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Telegram</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Напишите нам в Telegram для быстрой связи</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <a href="https://t.me/Hhjvkhgh" target="_blank" 
+                           class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-lg font-semibold transition-colors inline-flex items-center pulse-animation">
+                            <i class="fab fa-telegram-plane mr-2"></i>
+                            @Hhjvkhgh
+                        </a>
+                        
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">или сканируйте QR-код:</p>
+                            <div class="w-32 h-32 bg-white p-2 rounded-lg mx-auto border-2 border-gray-200">
+                                <div class="w-full h-full bg-gray-100 rounded flex items-center justify-center">
+                                    <i class="fas fa-qrcode text-4xl text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-semibold text-blue-800 dark:text-blue-200 mb-1">Как заказать:</p>
+                                <p class="text-blue-700 dark:text-blue-300 text-sm">
+                                    Напишите в Telegram с описанием вашего задания, требованиями и сроками. 
+                                    Мы быстро ответим и обсудим детали проекта!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <i class="fas fa-graduation-cap text-2xl text-primary"></i>
+                    <span class="text-xl font-bold">АкадемПомощь</span>
+                </div>
+                <p class="text-gray-400 mb-6">Качественные академические услуги для студентов</p>
+                
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://t.me/Hhjvkhgh" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-telegram-plane text-2xl"></i>
+                    </a>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-6">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 АкадемПомощь. Все права защищены.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Calculate offset for fixed nav
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Add click handlers for CTA buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Telegram button in hero section
+            const telegramBtns = document.querySelectorAll('a[href="#contact"]');
+            telegramBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const targetPosition = contactSection.offsetTop - navHeight - 20;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Services button
+            const servicesBtns = document.querySelectorAll('a[href="#services"]');
+            servicesBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const servicesSection = document.getElementById('services');
+                    if (servicesSection) {
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const targetPosition = servicesSection.offsetTop - navHeight - 20;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Service cards hover effect
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)';
+            });
+        });
+    </script>
+</body>
+</html>
